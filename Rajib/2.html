@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personal Profile</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 15px;
+        }
+        .profile-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .user-id {
+            font-size: 18px;
+            font-weight: bold;
+        }
+        .balance {
+            font-size: 18px;
+            font-weight: bold;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 15px;
+        }
+        .profile-title {
+            font-size: 16px;
+            text-align: center;
+            margin-bottom: 15px;
+        }
+        .balance-section {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .balance-large {
+            font-size: 24px;
+            font-weight: bold;
+        }
+        .deposit-btn {
+            background: rgba(255, 255, 255, 0.9);
+            color: #2575fc;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+        }
+        /* Navigation */
+        .nav-tabs {
+            display: flex;
+            background: white;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .nav-tab {
+            flex: 1;
+            text-align: center;
+            padding: 15px 0;
+            font-size: 14px;
+            color: #666;
+            border-bottom: 3px solid transparent;
+        }
+        .nav-tab.active {
+            color: #2575fc;
+            border-bottom: 3px solid #2575fc;
+            font-weight: bold;
+        }
+        /* Main Content */
+        .content-section {
+            padding: 20px 15px;
+        }
+        .section-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        .service-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .service-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .service-icon {
+            font-size: 24px;
+            margin-bottom: 10px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .service-title {
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        .service-desc {
+            font-size: 12px;
+            color: #666;
+        }
+        /* Footer Section */
+        .footer {
+            padding: 20px 15px;
+            border-top: 1px solid #e0e0e0;
+            background: white;
+        }
+        .footer-section {
+            margin-bottom: 20px;
+        }
+        .footer-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        .footer-content {
+            font-size: 14px;
+            color: #666;
+        }
+        .points {
+            color: #2575fc;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="profile-info">
+                <div class="user-id">BitDeposit</div>
+                <div class="balance">0.00 BDT</div>
+            </div>
+            <div class="profile-title">Personal Profile</div>
+            <div class="balance-section">
+                <div class="balance-large">0.00 BDT</div>
+                <button class="deposit-btn">Deposit</button>
+            </div>
+        </header>
+        <!-- Navigation Tabs -->
+        <div class="nav-tabs">
+            <div class="nav-tab active">Top</div>
+            <div class="nav-tab">Casino</div>
+            <div class="nav-tab">E-Sports</div>
+            <div class="nav-tab">BitSports</div>
+            <div class="nav-tab">Other</div>
+        </div>
+        <!-- Main Content -->
+        <div class="content-section">
+            <div class="section-title">BitSports</div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">⚽</div>
+                    <div class="service-title">BitSports</div>
+                    <div class="service-desc">Play and win</div>
+                </div>
+               
+                <div class="service-card">
+                    <div class="service-icon">🎮</div>
+                    <div class="service-title">ESports</div>
+                    <div class="service-desc">Play and win</div>
+                </div>
+               
+                <div class="service-card">
+                    <div class="service-icon">🎰</div>
+                    <div class="service-title">Lottery</div>
+                    <div class="service-desc">Play and win</div>
+                </div>
+               
+                <div class="service-card">
+                    <div class="service-icon">👤</div>
+                    <div class="service-title">Agents</div>
+                    <div class="service-desc">Connect Link</div>
+                </div>
+               
+                <div class="service-card">
+                    <div class="service-icon">📊</div>
+                    <div class="service-title">Affiliates</div>
+                    <div class="service-desc">Connect Link</div>
+                </div>
+               
+                <div class="service-card">
+                    <div class="service-icon">🏢</div>
+                    <div class="service-title">B2B</div>
+                    <div class="service-desc">Connect Link</div>
+                </div>
+            </div>
+        </div>
+        <!-- Footer Section -->
+        <footer class="footer">
+            <div class="footer-section">
+                <div class="footer-title">Reward Points</div>
+                <div class="footer-content">
+                    <span class="points">Reward Points: 102715 Points</span>
+                </div>
+            </div>
+           
+            <div class="footer-section">
+                <div class="footer-title">Customer Support</div>
+                <div class="footer-content">
+                    Contact us and we'll help you
+                </div>
+            </div>
+        </footer>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Navigation tabs functionality
+            const navTabs = document.querySelectorAll('.nav-tab');
+           
+            navTabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // Remove active class from all tabs
+                    navTabs.forEach(t => t.classList.remove('active'));
+                   
+                    // Add active class to clicked tab
+                    this.classList.add('active');
+                });
+            });
+           
+            // Service cards functionality
+            const serviceCards = document.querySelectorAll('.service-card');
+           
+            serviceCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    const title = this.querySelector('.service-title').textContent;
+                    alert(`Opening ${title} section...`);
+                });
+            });
+           
+            // Deposit button functionality
+            const depositBtn = document.querySelector('.deposit-btn');
+           
+            depositBtn.addEventListener('click', function() {
+                window.open('3.html');
+            });
+        });
+    </script>
+</body>
+</html>

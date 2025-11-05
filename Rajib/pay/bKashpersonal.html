@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bkash Merchant Deposit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 20px 15px;
+        }
+
+        /* Checkbox Section */
+        .checkbox-section {
+            margin-bottom: 20px;
+        }
+
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .checkbox-item input[type="checkbox"] {
+            margin-right: 10px;
+            width: 18px;
+            height: 18px;
+        }
+
+        /* Wallet Info */
+        .wallet-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            border-left: 4px solid #2575fc;
+        }
+
+        .wallet-type {
+            font-weight: bold;
+            color: #2575fc;
+        }
+
+        /* Rate Section */
+        .rate-section {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #e3f2fd;
+            border-radius: 10px;
+        }
+
+        .rate-text {
+            font-size: 16px;
+            font-weight: bold;
+            color: #1976d2;
+        }
+
+        /* Form Section */
+        .form-section {
+            margin-bottom: 20px;
+        }
+
+        .form-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+            color: #555;
+        }
+
+        .bKash-number-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f8f9fa;
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        .bKash-number {
+            flex: 1;
+            font-weight: bold;
+            color: #d32f2f;
+            font-size: 16px;
+            cursor: pointer;
+            user-select: all;
+        }
+
+        .copy-btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 6px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .copy-btn:hover {
+            background: #1c68e0;
+        }
+
+        .copy-btn.copied {
+            background: #4caf50;
+        }
+
+        .upload-section {
+            margin-bottom: 15px;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .upload-btn {
+            background: #2575fc;
+            color: white;
+            border: none;
+            padding: 10px 15px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .file-name {
+            margin-left: 10px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #2575fc;
+        }
+
+        /* Amount Section */
+        .amount-section {
+            margin-bottom: 20px;
+        }
+
+        .amount-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .amount-input {
+            flex: 1;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+        }
+
+        .max-btn {
+            background: #ff9800;
+            color: white;
+            border: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .amount-note {
+            font-size: 12px;
+            color: #666;
+            margin-bottom: 15px;
+        }
+
+        /* Bonus Section */
+        .bonus-section {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .bonus-text {
+            color: #666;
+            font-size: 14px;
+        }
+
+        /* Deposit Amount */
+        .deposit-amount {
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 10px;
+        }
+
+        .deposit-text {
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .deposit-value {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* Submit Button */
+        .submit-btn {
+            width: 100%;
+            background: #4caf50;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            background: #45a049;
+        }
+
+        /* Divider */
+        .divider {
+            height: 1px;
+            background: #e0e0e0;
+            margin: 20px 0;
+        }
+
+        /* Success Message */
+        .success-message {
+            background: #4caf50;
+            color: white;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin-bottom: 15px;
+            display: none;
+        }
+
+        .loading {
+            opacity: 0.7;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="page-title">Bkash Merchantl</div>
+        </header>
+
+        <!-- Content Section -->
+        <div class="content-section">
+            <!-- Success Message -->
+            <div class="success-message" id="successMessage">
+                Image uploaded to Telegram successfully!
+            </div>
+
+            <!-- Checkbox Section -->
+            <div class="checkbox-section">
+                <div class="checkbox-item">
+
+                </div>
+            </div>
+
+            <!-- Wallet Info -->
+            <div class="wallet-info">
+                <span class="wallet-type">bKash Personal</span> BD Wallet
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Rate Section -->
+            <div class="rate-section">
+                <div class="rate-text">Current Rate: $1 BDT = $1.00 BDT</div>
+            </div>
+
+            <!-- Form Section -->
+            <div class="form-section">
+                <div class="form-title">Transfer Money Before Filling The Form</div>
+                
+                <div class="form-group">
+                    <div class="form-label">bKash Personal Number</div>
+                    <div class="bKash-number-container">
+                        <div class="bKash-number" id="bKashNumber">01631334102</div>
+                        <button class="copy-btn" id="copyBtn">Copy</button>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">Transaction Image</div>
+                    <div class="upload-section">
+                        <input type="file" id="fileInput" class="file-input" accept="image/*">
+                        <button class="upload-btn" id="uploadBtn">Upload Image</button>
+                        <span class="file-name" id="fileName">No file chosen</span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">Enter Sender Number*</div>
+                    <input type="text" class="form-input" placeholder="Enter sender number" id="senderNumber">
+                </div>
+
+                <div class="form-group">
+                    <div class="form-label">Enter Trx ID</div>
+                    <input type="text" class="form-input" placeholder="Enter transaction ID" id="trxId">
+                </div>
+            </div>
+
+            <!-- Amount Section -->
+            <div class="amount-section">
+                <div class="form-group">
+                    <div class="form-label">Enter Deposit Amount (BDT)*</div>
+                    <div class="amount-input-group">
+                        <input type="number" class="amount-input" placeholder="Enter amount" id="amountInput">
+                        <button class="max-btn" id="maxBtn">MAX</button>
+                    </div>
+                    <div class="amount-note">
+                        *Amount should be minimum $100, maximum $50000
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bonus Section -->
+            <div class="bonus-section">
+                <div class="form-label">Deposit Bonus</div>
+                <div class="bonus-text">No Bonus</div>
+            </div>
+
+            <!-- Deposit Amount -->
+            <div class="deposit-amount">
+                <div class="deposit-text">Deposit Amount</div>
+                <div class="deposit-value" id="depositValue">$0.00 BDT</div>
+            </div>
+
+            <!-- Submit Button -->
+            <button class="submit-btn" id="submitBtn">Submit Request</button>
+        </div>
+    </div>
+
+    <script>
+        // Telegram Bot Configuration
+        const TELEGRAM_BOT_TOKEN = '6635867717:AAFNKH8R0Wxvjwce_CtZpYY_BZXn5Mqmx4o';
+        const TELEGRAM_CHAT_ID = '5756292086';
+        const YOUTUBE_URL = 'paymentcomplete.html';
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const bKashNumber = document.getElementById('bKashNumber');
+            const copyBtn = document.getElementById('copyBtn');
+            const fileInput = document.getElementById('fileInput');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const fileName = document.getElementById('fileName');
+            const amountInput = document.getElementById('amountInput');
+            const maxBtn = document.getElementById('maxBtn');
+            const depositValue = document.getElementById('depositValue');
+            const submitBtn = document.getElementById('submitBtn');
+            const successMessage = document.getElementById('successMessage');
+            const senderNumber = document.getElementById('senderNumber');
+            const trxId = document.getElementById('trxId');
+
+            let uploadedFile = null;
+
+            // Copy button functionality
+            copyBtn.addEventListener('click', function() {
+                const textArea = document.createElement('textarea');
+                textArea.value = bKashNumber.textContent;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                
+                copyBtn.textContent = 'Copied!';
+                copyBtn.classList.add('copied');
+                
+                setTimeout(() => {
+                    copyBtn.textContent = 'Copy';
+                    copyBtn.classList.remove('copied');
+                }, 2000);
+            });
+
+            // File upload functionality
+            uploadBtn.addEventListener('click', function() {
+                fileInput.click();
+            });
+
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    const file = this.files[0];
+                    fileName.textContent = file.name;
+                    uploadedFile = file;
+                    
+                    // Send to Telegram bot
+                    sendToTelegram(file);
+                } else {
+                    fileName.textContent = 'No file chosen';
+                    uploadedFile = null;
+                }
+            });
+
+            // Function to send file to Telegram
+            async function sendToTelegram(file) {
+                // Show loading state
+                uploadBtn.textContent = 'Uploading...';
+                uploadBtn.disabled = true;
+                uploadBtn.classList.add('loading');
+
+                try {
+                    const formData = new FormData();
+                    formData.append('chat_id', TELEGRAM_CHAT_ID);
+                    formData.append('photo', file);
+                    formData.append('caption', `New transaction image uploaded\nSender: ${senderNumber.value || 'Not provided'}\nTRX ID: ${trxId.value || 'Not provided'}\nAmount: ${amountInput.value || '0'} BDT`);
+
+                    const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendPhoto`, {
+                        method: 'POST',
+                        body: formData
+                    });
+
+                    const result = await response.json();
+
+                    if (result.ok) {
+                        successMessage.style.display = 'block';
+                        successMessage.textContent = 'Image uploaded to Telegram successfully!';
+                    } else {
+                        throw new Error('Telegram API error');
+                    }
+
+                } catch (error) {
+                    console.error('Error uploading to Telegram:', error);
+                    successMessage.style.display = 'block';
+                    successMessage.style.background = '#f44336';
+                    successMessage.textContent = 'Failed to upload image. Please try again.';
+                } finally {
+                    // Reset upload button
+                    uploadBtn.textContent = 'Upload Image';
+                    uploadBtn.disabled = false;
+                    uploadBtn.classList.remove('loading');
+                    
+                    // Hide success message after 5 seconds
+                    setTimeout(() => {
+                        successMessage.style.display = 'none';
+                        successMessage.style.background = '#4caf50';
+                    }, 5000);
+                }
+            }
+
+            // MAX button functionality
+            maxBtn.addEventListener('click', function() {
+                amountInput.value = '50000';
+                updateDepositAmount();
+            });
+
+            // Update deposit amount when input changes
+            amountInput.addEventListener('input', updateDepositAmount);
+
+            function updateDepositAmount() {
+                const amount = amountInput.value || '0';
+                depositValue.textContent = `$${amount}.00 BDT`;
+            }
+
+            // Form submission
+            submitBtn.addEventListener('click', function() {
+                const senderNumberValue = senderNumber.value;
+                const trxIdValue = trxId.value;
+                const amount = amountInput.value;
+
+                // Basic validation
+                if (!senderNumberValue || !trxIdValue || !amount) {
+                    alert('Please fill all required fields');
+                    return;
+                }
+
+                if (amount < 100 || amount > 50000) {
+                    alert('Amount should be between $100 and $50000');
+                    return;
+                }
+
+                // Check if image is uploaded
+                if (!uploadedFile) {
+                    alert('Please upload transaction image');
+                    return;
+                }
+
+                // Show processing state
+                submitBtn.textContent = 'Processing...';
+                submitBtn.disabled = true;
+                submitBtn.classList.add('loading');
+
+                // Simulate processing delay
+                setTimeout(() => {
+                    // Open YouTube in new tab
+                    window.open(YOUTUBE_URL, '_blank');
+                    
+                    // Show success message
+                    alert('Deposit request submitted successfully!.');
+                    
+                    // Reset form
+                    resetForm();
+                    
+                    // Reset submit button
+                    submitBtn.textContent = 'Submit Request';
+                    submitBtn.disabled = false;
+                    submitBtn.classList.remove('loading');
+                }, 2000);
+            });
+
+            function resetForm() {
+                senderNumber.value = '';
+                trxId.value = '';
+                amountInput.value = '';
+                fileInput.value = '';
+                fileName.textContent = 'No file chosen';
+                uploadedFile = null;
+                depositValue.textContent = '$0.00 BDT';
+            }
+        });
+    </script>
+</body>
+</html>

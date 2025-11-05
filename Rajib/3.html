@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deposit</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background-color: #f0f2f5;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+        }
+
+        .page-title {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .page-subtitle {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        /* Content Section */
+        .content-section {
+            padding: 20px 15px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #2575fc;
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+
+        .payment-option {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            padding: 15px 10px;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100px;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .payment-option:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            border-color: #2575fc;
+        }
+
+        .payment-option img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .payment-name {
+            font-size: 14px;
+            font-weight: bold;
+            color: #333;
+            margin-top: 5px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .payment-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .payment-option img {
+                width: 45px;
+                height: 45px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="page-title">Deposit</div>
+            <div class="page-subtitle">Choose your payment method</div>
+        </header>
+
+        <!-- Content Section -->
+        <div class="content-section">
+            <!-- Mobile Bank Section -->
+            <div class="section-title">Mobile Bank</div>
+            <div class="payment-grid">
+                <a href="pay/bKashpersonal.html" class="payment-option">
+                    <img src="https://1000logos.net/wp-content/uploads/2021/02/Bkash-logo.png" alt="bKash Personal">
+                    <div class="payment-name">bKash Personal</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://images.sftcdn.net/images/t_app-cover-s-16-9,f_auto/p/e24bda4f-6ca7-458e-84d9-10054bb464a9/3712325015/bkash-merchant-screenshot" alt="bKash Merchant">
+                    <div class="payment-name">bKash Merchant</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://upload.wikimedia.org/wikipedia/en/thumb/6/68/BKash_logo.svg/1200px-BKash_logo.svg.png" alt="bKash Agent">
+                    <div class="payment-name">bKash Agent</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://logotyp.us/file/nagad.svg" alt="Nagad Personal">
+                    <div class="payment-name">Nagad Personal</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://download.logo.wine/logo/Nagad/Nagad-Logo.wine.png" alt="Nagad Agent">
+                    <div class="payment-name">Nagad Agent</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://adsofbd.com/wp-content/uploads/2019/06/DBBL-Rocket-Vector-Logo.jpg" alt="Rocket Personal">
+                    <div class="payment-name">Rocket Personal</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://markedium.com/wp-content/uploads/2021/05/Upay-Making-Waves-With-The-Catchiest-Jingle-On-Television.png" alt="Upay Personal">
+                    <div class="payment-name">Upay Personal</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://industryinsiderbd.com/wp-content/uploads/2025/09/SureCash.jpg" alt="Sure Cash">
+                    <div class="payment-name">Sure Cash</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://www.bssnews.net/assets/news_photos/2022/04/25/image-57834-1650886239.jpg" alt="Tap Tap">
+                    <div class="payment-name">Tap Tap</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://i.pinimg.com/736x/91/39/24/913924117cdaa2c2b5dfc83a84860537.jpg" alt="Visa MasterCard">
+                    <div class="payment-name">Visa MasterCard</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://static.vecteezy.com/system/resources/previews/034/994/906/non_2x/red-power-button-icon-illustration-design-vector.jpg" alt="OFF NUMBER">
+                    <div class="payment-name">OFF NUMBER</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://media.istockphoto.com/id/1346144154/vector/pin-icon-for-map-location-pointer-marker-for-gps-geo-position-and-place-tag-or-symbol-of.jpg?s=612x612&w=0&k=20&c=qeRMEcP2iRAjfpos3gyLjYiln6izbDPclE_XWXIzIbk=" alt="Local Agent">
+                    <div class="payment-name">Local Agent</div>
+                </a>
+            </div>
+
+            <!-- Bank Section -->
+            <div class="section-title">Bank</div>
+            <div class="payment-grid">
+                <a href="down.html" class="payment-option">
+                    <img src="https://www.tpsworldwide.com/wp-content/uploads/2017/10/brac-bank-Limited-logo-Bangladesh.jpg" alt="Brac Bank">
+                    <div class="payment-name">Brac Bank</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://i.pinimg.com/474x/4c/45/0a/4c450ade83f30dc448a93f6748a8e41f.jpg" alt="DBBL Bank">
+                    <div class="payment-name">DBBL Bank</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://tds-images.thedailystar.net/sites/default/files/styles/big_202/public/feature/images/united_commercial_bank.jpg" alt="UCB Bank">
+                    <div class="payment-name">UCB Bank</div>
+                </a>
+                
+                <a href="down.html" class="payment-option">
+                    <img src="https://www.southeastbank.com.bd/images/logo/Southeast-Bank-App-icon_new.png" alt="SouthEast Bank">
+                    <div class="payment-name">SouthEast Bank</div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // No JavaScript needed for basic functionality
+        // The links will open directly in new tabs
+    </script>
+</body>
+</html>

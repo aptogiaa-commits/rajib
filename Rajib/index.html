@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MEGA BONUS - Login</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Arial, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .banner {
+            width: 100%;
+            max-width: 400px;
+            height: 120px;
+            background: url('1.jpeg') no-repeat center center;
+            background-size: cover;
+            border-radius: 10px 10px 0 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            margin-bottom: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        .banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            border-radius: 10px 10px 0 0;
+        }
+        
+        .banner-text {
+            position: relative;
+            z-index: 1;
+            color: white;
+            text-align: center;
+            padding: 10px;
+        }
+        
+        .banner-text h3 {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .banner-text p {
+            font-size: 14px;
+            text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+        }
+        
+        .login-container {
+            width: 100%;
+            max-width: 400px;
+            background-color: white;
+            border-radius: 0 0 10px 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .logo {
+            margin-bottom: 20px;
+        }
+        
+        .logo h1 {
+            font-size: 32px;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+        
+        .logo h2 {
+            font-size: 20px;
+            color: #666;
+            font-weight: normal;
+            margin-bottom: 5px;
+        }
+        
+        .logo p {
+            font-size: 14px;
+            color: #888;
+            margin-bottom: 20px;
+        }
+        
+        hr {
+            border: none;
+            height: 1px;
+            background-color: #e0e0e0;
+            margin: 20px 0;
+        }
+        
+        .login-method {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .method {
+            flex: 1;
+            padding: 12px;
+            text-align: center;
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .method.active {
+            border-bottom: 3px solid #4CAF50;
+            color: #4CAF50;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            text-align: left;
+        }
+        
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #555;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            border-color: #4CAF50;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.2);
+        }
+        
+        .forgot-password {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .forgot-password a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .forgot-password a:hover {
+            color: #45a049;
+            text-decoration: underline;
+        }
+        
+        .login-button {
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 6px rgba(76, 175, 80, 0.3);
+            letter-spacing: 0.5px;
+        }
+        
+        .login-button:hover {
+            background: linear-gradient(135deg, #45a049 0%, #4CAF50 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 8px rgba(76, 175, 80, 0.4);
+        }
+        
+        .login-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(76, 175, 80, 0.3);
+        }
+        
+        .register-link {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .register-link a {
+            color: #4CAF50;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+        
+        .register-link a:hover {
+            color: #45a049;
+            text-decoration: underline;
+        }
+        
+        .footer {
+            margin-top: 20px;
+            text-align: center;
+            color: #888;
+            font-size: 12px;
+        }
+        
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 20px;
+            }
+            
+            .banner {
+                height: 100px;
+            }
+            
+            .banner-text h3 {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="banner">
+        <div class="banner-text">
+            <h3>MEGA BONUS EVENT</h3>
+            <p>Get up to 200% Welcome Bonus</p>
+        </div>
+    </div>
+    
+    <div class="login-container">
+        <div class="logo">
+
+        </div>
+        
+        <hr>
+        
+        <div class="login-method">
+            <div class="method active">Email</div>
+            <div class="method">Phone</div>
+        </div>
+        
+        <div class="input-group">
+            <label for="email">Email/User Id</label>
+            <input type="text" id="email" placeholder="Email/User Id">
+        </div>
+        
+        <div class="input-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" placeholder="Enter Password">
+        </div>
+        
+        <div class="forgot-password">
+            <a href="#">Forgot password?</a>
+        </div>
+        
+        <button class="login-button" id="loginBtn">Log In</button>
+        
+        <div class="register-link">
+            Don't have an account? <a href="#">Register</a>
+        </div>
+    </div>
+    
+    <div class="footer">
+        <p>&copy; 2025 Play Games. All rights reserved. | Privacy Policy | Terms of Service</p>
+    </div>
+
+    <script>
+        // Toggle between Email and Phone login methods
+        document.querySelectorAll('.method').forEach(method => {
+            method.addEventListener('click', function() {
+                document.querySelectorAll('.method').forEach(m => {
+                    m.classList.remove('active');
+                });
+                this.classList.add('active');
+                
+                // Update the placeholder text based on selected method
+                const emailInput = document.getElementById('email');
+                if (this.textContent === 'Phone') {
+                    emailInput.placeholder = 'Phone Number';
+                } else {
+                    emailInput.placeholder = 'Email/User Id';
+                }
+            });
+        });
+
+        // Login button functionality - Updated version
+        document.getElementById('loginBtn').addEventListener('click', function() {
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+            
+            if (!email || !password) {
+                alert('Please fill in all fields');
+                return;
+            }
+            
+            // Show loading message
+            const originalText = this.textContent;
+            this.textContent = 'Logging in...';
+            this.disabled = true;
+            
+            // Simulate login process
+            setTimeout(() => {
+                // Open 2.html in a new tab
+                window.open('2.html', '_blank');
+                
+                // Reset button
+                this.textContent = originalText;
+                this.disabled = false;
+                
+                // Removed the success alert popup
+            }, 1500);
+        });
+
+        // Add Enter key functionality
+        document.getElementById('password').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('loginBtn').click();
+            }
+        });
+    </script>
+</body>
+</html>
